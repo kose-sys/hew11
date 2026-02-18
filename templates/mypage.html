@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <h2>{{ user_info.userName }} のマイページ</h2>
+    <p>誕生日: {{ user_info.birthday }}</p>
+    <p>フォロー中: {{ following_cnt }}</p>
+    <p>フォロワー: {{ followers_cnt }}</p>
+
+    <div class="steam-area">
+
+    {% if steam %}
+
+    <div class="steam-box">
+        <h3>🎮 Steam</h3>
+        <img src="{{ steam.avatar }}" width="100">
+        <p>{{ steam.name }}</p>
+        <p>所持ゲーム数：{{ steam.game_count }}</p>
+    </div>
+
+    {% elif login_user_id == user_info.userID %}
+
+    <div class="steam-connect">
+        <p>Steamと連携してゲーム情報を表示しよう！</p>
+
+        <form action="{{ url_for('steam_connect') }}" method="post">
+            <input type="text" name="steam_id" placeholder="SteamID64を入力">
+            <button>Steam連携</button>
+        </form>
+    </div>
+
+    {% endif %}
+
+    </div>
+
+
+
+
+{% if login_user_id != user_info.userID %}
+  {% if is_following %}
+      <form action="{{ url_for('unfollow', user_id=user_info.userID) }}" method="post">
+          <button>フォロー解除</button>
+      </form>
+  {% else %}
+      <form action="{{ url_for('follow', user_id=user_info.userID) }}" method="post">
+          <button>フォロー</button>
+      </form>
+  {% endif %}
+{% endif %}
+
+    <hr>
+
+        {% for post in posts %}
+    <div class="post">
+        <p>{{ post.content }}</p>
+        ❤️ {{ post.like_count }}
+
+            {% if login_user_id == post.userID %}
+        <form method="POST" action="{{ url_for('delete_post', post_id=post.postID) }}">
+            <button type="submit">削除</button>
+        </form>
+            {% endif %}
+    </div>
+        {% endfor %}
+
+
+
+
+</body>
+</html>

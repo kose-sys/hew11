@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" type="text/css" href="../static/css/reset.css">
+  <link rel="stylesheet" type="text/css" href="../static/css/signup.css">
+  <title>新規登録</title>
+</head>
+<body>
+	<div id="wrap">
+		<h1>新規登録</h1>
+		<form class="center" id="wrapper" action="{{url_for('signcheck')}}" method="post" onsubmit=" return validateForm();">
+
+		<div id="formtitle">
+			<h3>会員登録</h3>
+		</div>
+		<!-- 通常のテキスト入力 -->
+		<div class="box-top">
+		<label class="label-col" for="username">ユーザー名:</label>
+		<input type="text" id="username" name="username" placeholder="ユーザー名を入力" value="{{form_data.username}}" required/>
+		</div>
+
+
+		
+		<!-- 日付入力（カレンダーUIが表示される） -->
+		<div class="box-all">
+		<label class="label-col" for="birthday">生年月日:</label>
+		<input type="date" id="birthday" name="birthday"  value="{{form_data.birthday}}" />
+		</div>
+
+
+
+
+	<!-- パスワード入力（入力内容が隠される） -->
+    	<div class="box-all">
+    	  <label class="label-col" for="password">パスワード:</label>
+    	  <input type="password" id="password" name="password" placeholder="パスワードを入力" value="{{form_data.password}}" required/>
+
+
+
+
+      
+    <!-- エラーメッセージ -->
+    	{% if form_data.message %}
+   		<div class="box-all">
+    	    <p style="color: red; background-color: white; text-align: center;">{{form_data.message}}</p>
+    	</div>
+    	{% endif %}
+
+
+
+		<div class="center">
+			<div class="box-top">
+			<input type="submit" value="送信"/>
+			<input type="reset" value="リセット" />
+			<!--<button type="button">キャンセル</button>-->
+			</div>
+		</div>
+		</form>
+	</div>
+
+
+
+	<div id="particles-js"></div>
+
+	<script src="https://cdn.jsdelivr.net/npm/particles.js"></script>
+
+	<script>
+	window.onload = function () {
+		particlesJS("particles-js", {
+  particles: {
+    number: { value: 35 },
+
+    color: { value: "#00fff7" },
+
+    size: { value: 3 },
+
+    move: { speed: 0.8 },
+
+    line_linked: {
+      enable: true,
+      distance: 140,
+      opacity: 0.15
+    }
+  }
+});
+	};
+	</script>
+
+</body>
+</html>

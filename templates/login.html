@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" type="text/css" href="../static/css/reset.css">
+  <link rel="stylesheet" type="text/css" href="../static/css/login.css">
+  <title>ログイン</title>
+</head>
+<body>
+
+
+  <div id="wrap">
+    <header>
+      <h1>GamerHub</h1>
+    </header>
+    <main>
+      {% if message %}
+        <p style="color:red;">{{ message }}</p>
+      {% endif %}
+      <div id="login_form">
+        <form method="POST">
+          <input type="text" name="username" placeholder="ユーザー名" required><br>
+          <input type="password" name="password" placeholder="パスワード" required><br>
+          <button type="submit">ログイン</button>
+
+        </form>
+
+      </div>
+
+      <div id="signup">
+        <a href="{{ url_for('signup') }}">新規登録はこちら</a>
+      </div>
+
+
+
+
+    </main>
+  </div>
+
+
+
+	<div id="particles-js"></div>
+
+	<script src="https://cdn.jsdelivr.net/npm/particles.js"></script>
+
+	<script>
+	window.onload = function () {
+		particlesJS("particles-js", {
+  particles: {
+    number: { value: 35 },
+
+    color: { value: "#00fff7" },
+
+    size: { value: 3 },
+
+    move: { speed: 0.8 },
+
+    line_linked: {
+      enable: true,
+      distance: 140,
+      opacity: 0.15
+    }
+  }
+});
+	};
+	</script>
+
+</body>
+</html>

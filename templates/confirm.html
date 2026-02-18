@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>入力内容確認</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/formstyle.css') }}">
+</head>
+<body>
+  <div class="center" id="wrapper">
+    <h3>入力内容確認</h3>
+    <table border="0" cellpadding="8" cellspacing="0">
+      <tr><th>ユーザー名</th><td>{{ session['username'] }}</td></tr>
+      <tr><th>生年月日</th><td>{{ session['birthday'] }}</td></tr>
+      <tr><th>パスワード</th><td>（セキュリティのため非表示）</td></tr>
+    </table>
+
+    <div>
+      <div class="box-top" style="margin-top:1rem;">
+        <form method="post" action="{{ url_for('regist') }}">
+          <!-- 確定ボタン -->
+          <input type="submit" value="登録確定">
+        </form>
+      </div>
+      <div class="box-top" style="margin-top:1rem;">
+        <form method="get" action="{{ url_for('signup') }}">
+          <!-- 修正ボタン -->
+          <input type="submit" value="修正する">
+        </form>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" type="text/css" href="../static/css/reset.css">
+  <link rel="stylesheet" type="text/css" href="../static/css/home.css">
+    <title>ホーム</title>
+
+
+</head>
+<body>
+
+
+
+<div>
+    <p>ようこそ {{ session.username }} さん</p>
+    <a href="/logout">ログアウト</a>
+</div>
+
+<h2>投稿する</h2>
+
+<form method="POST" action="{{ url_for('create_post') }}" enctype="multipart/form-data">
+    <textarea name="content" required></textarea><br>
+    <input type="file" name="image" accept="image/*"><br>
+    <button type="submit">投稿</button>
+</form>
+
+<hr>
+
+
+  {% for post in posts %}
+
+  <div class="post">
+
+    <strong>{{ post.userName }}</strong><br>
+    {{ post.content }}<br>
+      {% if post.image_path %}
+    <div class="post-image-container">
+      <figure>
+        <img src="{{ url_for('static', filename=post.image_path) }}" alt="User-shared image from post by {{ post.userName }}" class="post-image">
+      </figure>
+    </div>
+      {% endif %}
+    <small>{{ post.created_at }}</small>
+
+    <!-- 自分の投稿だけ削除 -->
+    {% if post.userID == session.userID %}
+      <form method="POST" action="{{ url_for('delete_post', post_id=post.postID) }}">
+        <button type="submit">削除</button>
+      </form>
+    {% endif %}
+
+    <!-- マイページ -->
+    <div>
+      <a href="{{ url_for('mypage', user_id=post.userID) }}">マイページ</a>
+    </div>
+
+    <!-- いいね -->
+    <button type="button" class="like-btn" data-postid="{{ post.postID }}">
+      {% if post.is_liked %}
+        ❤️
+      {% else %}
+        🤍
+      {% endif %}
+      <span class="like-count">{{ post.like_count }}</span>
+    </button>
+
+    <!-- コメント一覧 -->
+    {% for comment in post.comments %}
+      <div class="comment">
+        <b>{{ comment.userName }}</b>：{{ comment.content }}
+
+        {% if comment.userID == session.userID %}
+          <form method="POST" action="{{ url_for('delete_comment', comment_id=comment.commentID) }}">
+            <button type="submit">削除</button>
+          </form>
+        {% endif %}
+      </div>
+    {% endfor %}
+
+    <!-- コメント投稿 -->
+    <form method="POST" action="{{ url_for('add_comment', post_id=post.postID) }}">
+      <input type="text" name="content" placeholder="コメントを書く" required>
+      <button type="submit">送信</button>
+    </form>
+
+    <hr>
+
+  </div>
+
+  {% endfor %}
+
+
+
+
+  <script>
+    document.querySelectorAll(".like-btn").forEach(btn => {
+      btn.addEventListener("click", async () => {
+
+        const postID = btn.dataset.postid
+
+        const res = await fetch(`/toggle_like/${postID}`, {
+          method: "POST"
+        })
+
+        const data = await res.json()
+
+        // いいね数とハートの状態を更新
+        const count = btn.querySelector(".like-count")
+        count.textContent = data.like_count
+
+        btn.firstChild.textContent = data.liked ? "❤️ " : "🤍 "
+
+        
+        // ハートアニメーション
+        btn.classList.toggle("liked", data.liked)
+
+
+        // 連打防止
+        btn.disabled = true
+        // fetch
+        btn.disabled = false
+      })
+    })
+  </script>
+
+
+
+
+</body>
+</html>
